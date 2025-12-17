@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台中在地景點導覽</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #e67e22;
+            --bg-color: #f8f9fa;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: "PingFang TC", "Heiti TC", "Microsoft JhengHei", sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 標題列 */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 25px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        header h1 { margin: 0; font-size: 1.5rem; letter-spacing: 2px; }
+
+        /* 主要內容區 */
+        .main-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* 左側介紹欄 */
+        .sidebar {
+            width: 350px;
+            overflow-y: auto;
+            padding: 20px;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+        }
+
+        .spot-card {
+            margin-bottom: 25px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .spot-card h3 {
+            color: var(--accent-color);
+            margin-top: 0;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 10px;
+        }
+
+        .spot-card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #555;
+            text-align: justify;
+        }
+
+        /* 右側地圖區 */
+        .map-area {
+            flex: 1;
+            position: relative;
+        }
+
+        iframe {
+            border: none;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* 響應式設計：手機版會變成上下堆疊 */
+        @media (max-width: 768px) {
+            .main-container { flex-direction: column; }
+            .sidebar { width: auto; height: 300px; }
+            .map-area { height: 500px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>台中精選景點導覽</h1>
+</header>
+
+<div class="main-container">
+    <div class="sidebar">
+        
+        <div class="spot-card">
+            <h3>審計新村</h3>
+            <p>原為省府時期審計處的員工宿舍，如今轉型為文創聚落。老舊建築充滿韻味，聚集了眾多手作職人、文青咖啡廳與特色市集，是台中最具活力的創意基地。</p>
+        </div>
+
+        <div class="spot-card">
+            <h3>國立自然科學博物館</h3>
+            <p>簡稱科博館，是台灣首座科學博物館。館內豐富的恐龍模型、植物園以及生命科學廳，不僅是教育中心，更是家長帶孩子寓教於樂的最佳場域。</p>
+        </div>
+
+        <div class="spot-card">
+            <h3>台中州廳</h3>
+            <p>建於日治時期的官署建築，融合了巴洛克風格與仿西方古典樣式。其華麗的拱廊與紅磚構造，見證了台中的城市發展史，是極具代表性的歷史古蹟。</p>
+        </div>
+
+        <div class="spot-card">
+            <h3>高美濕地</h3>
+            <p>位於大甲溪出海口，擁有豐富的潮間帶生態與著名的木棧道。當夕陽餘暉灑在如鏡面般的水上，風車與倒影交織出的美景，被譽為「一生必遊之地」。</p>
+        </div>
+
+    </div>
+
+    <div class="map-area">
+        <iframe src="https://uploads.knightlab.com/storymapjs/80e880fdcb6c4fbe5252709258d8b992/hw4-1/index.html" frameborder="0"></iframe>
+    </div>
+</div>
+
+</body>
+</html>
